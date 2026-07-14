@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthLens AI - Complete System Setup Guide</title>
+    <meta name="description" content="Step-by-step interactive setup guide for TruthLens AI - video trust verification platform.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #08090d;
+            --panel-bg: rgba(17, 19, 28, 0.75);
+            --panel-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #06b6d4;
+            --accent-success: #10b981;
+            --accent-warning: #f59e0b;
+            --terminal-bg: #0d0e14;
+            --terminal-border: rgba(255, 255, 255, 0.05);
+            --sidebar-width: 280px;
+            --shadow-indigo: rgba(139, 92, 246, 0.15);
+            --shadow-cyan: rgba(6, 182, 212, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Ambient Glowing Background Orbs */
+        .glowing-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.15;
+        }
+
+        .orb-1 {
+            top: -10%;
+            right: 10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-primary) 0%, transparent 80%);
+            animation: float 15s infinite alternate ease-in-out;
+        }
+
+        .orb-2 {
+            bottom: -10%;
+            left: 5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 80%);
+            animation: float 20s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 40px) scale(1.1); }
+        }
+
+        /* Container Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            padding: 2.5rem 1.5rem;
+            border-right: 1px solid var(--panel-border);
+            background: rgba(8, 9, 13, 0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .logo-icon {
+            width: 2.2rem;
+            height: 2.2rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px var(--shadow-indigo);
+        }
+
+        .logo-icon svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            fill: white;
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #d8b4fe, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-nav {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-nav::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-nav::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.35rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.65rem 0.85rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            border-left: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.03);
+            padding-left: 1.1rem;
+        }
+
+        .nav-link.active {
+            color: #ffffff;
+            background: rgba(139, 92, 246, 0.08);
+            border-left-color: var(--accent-primary);
+            font-weight: 600;
+            padding-left: 1.1rem;
+        }
+
+        .sidebar-footer {
+            padding-top: 1rem;
+            border-top: 1px solid var(--panel-border);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .sidebar-badge {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            color: var(--accent-secondary);
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex-grow: 1;
+            padding: 3rem 4rem;
+            max-width: 1000px;
+            z-index: 1;
+        }
+
+        /* Header Area */
+        .content-header {
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .doc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(139, 92, 246, 0.1);
+            color: #c084fc;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            margin-bottom: 1rem;
+        }
+
+        .doc-title {
+            font-size: 2.75rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+            background: linear-gradient(to bottom right, #ffffff 60%, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .doc-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 400;
+            max-width: 680px;
+        }
+
+        /* Global OS Switcher Section */
+        .os-picker-wrapper {
+            position: sticky;
+            top: 1rem;
+            z-index: 100;
+            background: rgba(8, 9, 13, 0.75);
+            backdrop-filter: blur(16px);
+            padding: 0.5rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .os-picker-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding-left: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .os-picker-label svg {
+            width: 1rem;
+            height: 1rem;
+            fill: var(--accent-secondary);
+        }
+
+        .os-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .os-tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.45rem 1.25rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .os-tab-btn svg {
+            width: 0.95rem;
+            height: 0.95rem;
+            fill: currentColor;
+        }
+
+        .os-tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .os-tab-btn.active {
+            color: #ffffff;
+            background: var(--accent-primary);
+            box-shadow: 0 4px 12px var(--shadow-indigo);
+        }
+
+        /* OS Visibility Filters */
+        body[data-os="mac"] .os-windows {
+            display: none !important;
+        }
+        body[data-os="windows"] .os-mac {
+            display: none !important;
+        }
+
+        body[data-os="mac"] .os-mac {
+            animation: fadeIn 0.35s ease-out;
+        }
+        body[data-os="windows"] .os-windows {
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Documentation Sections */
+        .doc-section {
+            padding-top: 2rem;
+            margin-bottom: 4.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            padding-bottom: 3.5rem;
+        }
+
+        .doc-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent-secondary);
+            background: rgba(6, 182, 212, 0.08);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .section-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.75rem;
+            max-width: 820px;
+        }
+
+        /* Sub-headings */
+        .sub-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin: 1.75rem 0 0.75rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sub-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 14px;
+            background: var(--accent-primary);
+            border-radius: 2px;
+        }
+
+        /* UI Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+        }
+
+        .ui-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ui-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .ui-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139, 92, 246, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 15px rgba(139, 92, 246, 0.03);
+        }
+
+        .ui-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .card-icon {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .ui-card:hover .card-icon {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: rgba(139, 92, 246, 0.2);
+            color: var(--accent-primary);
+        }
+
+        .card-icon svg {
+            width: 1.1rem;
+            height: 1.1rem;
+            fill: currentColor;
+        }
+
+        .card-heading {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .card-body {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: var(--accent-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 0.75rem;
+            transition: color 0.2s ease;
+        }
+
+        .card-link:hover {
+            color: #22d3ee;
+            text-decoration: underline;
+        }
+
+        /* Info Alert / Highlight Messages */
+        .info-alert {
+            background: rgba(245, 158, 11, 0.04);
+            border: 1px solid rgba(245, 158, 11, 0.15);
+            border-left: 4px solid var(--accent-warning);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin: 1.25rem 0;
+            font-size: 0.9rem;
+            color: #ffedd5;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .info-alert svg {
+            width: 1.2rem;
+            height: 1.2rem;
+            fill: var(--accent-warning);
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .info-alert.info-success {
+            background: rgba(16, 185, 129, 0.04);
+            border-color: rgba(16, 185, 129, 0.15);
+            border-left-color: var(--accent-success);
+            color: #d1fae5;
+        }
+
+        .info-alert.info-success svg {
+            fill: var(--accent-success);
+        }
+
+        /* Terminal Simulator */
+        .terminal {
+            background-color: var(--terminal-bg);
+            border: 1px solid var(--terminal-border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1.25rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .terminal-header {
+            background-color: #12131a;
+            padding: 0.65rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .terminal-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .dot-close { background-color: #ef4444; }
+        .dot-minimize { background-color: #f59e0b; }
+        .dot-maximize { background-color: #10b981; }
+
+        .terminal-title {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+        }
+
+        .terminal-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+
+        .copy-btn svg {
+            width: 0.85rem;
+            height: 0.85rem;
+            fill: currentColor;
+        }
+
+        .terminal-body {
+            padding: 1.25rem;
+            margin: 0;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #e5e7eb;
+            white-space: pre;
+            line-height: 1.5;
+        }
+
+        /* Commands Styling */
+        .terminal-line {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .terminal-line.cmd::before {
+            content: '$ ';
+            color: var(--accent-secondary);
+            font-weight: bold;
+        }
+
+        body[data-os="windows"] .terminal-line.cmd::before {
+            content: 'PS > ';
+            color: var(--accent-primary);
+        }
+
+        .terminal-line.comment {
+            color: var(--text-muted);
+        }
+
+        .terminal-line.output {
+            color: #9ca3af;
+        }
+
+        .terminal-line.success {
+            color: var(--accent-success);
+        }
+
+        /* Inline code tags */
+        code.inline-code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--accent-secondary);
+            padding: 0.15rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        /* Numbered List for Guides */
+        .guide-list {
+            margin: 1.25rem 0;
+            padding-left: 1.25rem;
+        }
+
+        .guide-list-item {
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .guide-list-item strong {
+            color: #ffffff;
+        }
+
+        /* Interactive Checklist Section */
+        .checklist-container {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .checklist-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        .checklist-header-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checklist-counter {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--accent-primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .checklist-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+            user-select: none;
+            padding: 0.25rem 0;
+        }
+
+        .check-checkbox {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .check-custom {
+            height: 18px;
+            width: 18px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            display: inline-block;
+            position: relative;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+            transition: all 0.2s ease;
+        }
+
+        .check-item:hover .check-custom {
+            border-color: var(--accent-secondary);
+            background-color: rgba(6, 182, 212, 0.05);
+        }
+
+        .check-checkbox:checked ~ .check-custom {
+            background-color: var(--accent-success);
+            border-color: var(--accent-success);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
+        }
+
+        .check-custom::after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 5px;
+            top: 1.5px;
+            width: 4px;
+            height: 8px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .check-checkbox:checked ~ .check-custom::after {
+            display: block;
+        }
+
+        .check-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .check-checkbox:checked ~ .check-label {
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        /* Folder Explorer Component */
+        .folder-explorer {
+            background: rgba(13, 14, 20, 0.6);
+            border: 1px solid var(--panel-border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin: 1.25rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .folder-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0.35rem;
+        }
+
+        .folder-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.2rem 0;
+            border-radius: 4px;
+            transition: background 0.15s ease;
+        }
+
+        .folder-row:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .folder-indent {
+            display: inline-block;
+            width: 1.25rem;
+        }
+
+        .folder-icon {
+            color: var(--accent-warning);
+            display: flex;
+            align-items: center;
+        }
+
+        .file-icon {
+            color: var(--accent-secondary);
+            display: flex;
+            align-items: center;
+        }
+
+        .folder-name {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .file-name {
+            color: #d1d5db;
+        }
+
+        .folder-description {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-left: auto;
+            max-width: 450px;
+            text-align: right;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Env block */
+        .env-code-container {
+            position: relative;
+        }
+
+        .env-copy-overlay {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            z-index: 5;
+        }
+
+        /* Clipboard Toast Message */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(17, 24, 39, 0.95);
+            border: 1px solid var(--accent-success);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 0 15px rgba(16, 185, 129, 0.15);
+            border-radius: 8px;
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast svg {
+            width: 1.1rem;
+            height: 1.1rem;
+            fill: var(--accent-success);
+        }
+
+        /* SVG Icons */
+        .icon-svg {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            stroke-width: 0;
+            stroke: currentColor;
+            fill: currentColor;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .app-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1.5rem;
+                border-right: none;
+                border-bottom: 1px solid var(--panel-border);
+            }
+
+            .sidebar-nav {
+                display: none; /* Can be expanded with hamburger in future */
+            }
+
+            .main-content {
+                padding: 2rem;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .doc-title {
+                font-size: 2rem;
+            }
+
+            .os-picker-wrapper {
+                flex-direction: column;
+                gap: 0.75rem;
+                align-items: stretch;
+            }
+
+            .os-picker-label {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .os-tabs {
+                justify-content: center;
+            }
+
+            .folder-description {
+                display: none; /* Hide descriptions on mobile explorer */
+            }
+        }
+    </style>
+</head>
+<body data-os="mac">
+
+    <div class="glowing-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div>
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">TruthLens AI</span>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#intro" class="nav-link active" data-sec="intro">1. Introduction</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#initial-setup" class="nav-link" data-sec="initial-setup">2. Initial Setup</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#requirements" class="nav-link" data-sec="requirements">3. Config & Keys</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#verification-models" class="nav-link" data-sec="verification-models">4. AI Models</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#code-structure" class="nav-link" data-sec="code-structure">5. Code Layout</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#extension-setup" class="nav-link" data-sec="extension-setup">6. Extension Setup</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#final-checks" class="nav-link" data-sec="final-checks">7. Verification Check</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#run-backend" class="nav-link" data-sec="run-backend">8. Run Backend Server</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#run-autopilot" class="nav-link" data-sec="run-autopilot">9. Run Autopilot</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="sidebar-footer">
+                <span class="sidebar-badge">YOUTUBE SUBSCRIBERS</span>
+                <span>© 2026 TruthLens System</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <header class="content-header">
+                <div class="doc-badge">
+                    <svg class="icon-svg" style="width: 0.85rem; height: 0.85rem;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                    STEP-BY-STEP SETUP GUIDE
+                </div>
+                <h1 class="doc-title">TruthLens AI Installation</h1>
+                <p class="doc-subtitle">Welcome! Set up the ultimate local AI fact-checking browser companion. Verify claims, speech, visual metadata, and sentiment profiles inside YouTube videos directly in your browser.</p>
+            </header>
+
+            <!-- OS SELECTOR STICKY BAR -->
+            <div class="os-picker-wrapper">
+                <div class="os-picker-label">
+                    <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                    <span>Dynamic OS Selection:</span>
+                </div>
+                <div class="os-tabs">
+                    <button class="os-tab-btn active" id="tab-mac" onclick="setOS('mac')">
+                        <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.21.67-2.93 1.49-.62.69-1.16 1.84-1.01 2.96 1.12.09 2.27-.57 2.95-1.39z"/></svg>
+                        macOS
+                    </button>
+                    <button class="os-tab-btn" id="tab-windows" onclick="setOS('windows')">
+                        <svg viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.45H0V3.449zM0 12.45h9.75v9.45L0 20.551v-8.1zM10.8 1.95L24 0v11.55H10.8V1.95zM10.8 12.45H24v11.55l-13.2-1.95v-9.6z"/></svg>
+                        Windows
+                    </button>
+                </div>
+            </div>
+
+            <!-- SECTION 1 -->
+            <section id="intro" class="doc-section">
+                <div class="section-header">
+                    <span class="section-number">1</span>
+                    <h2 class="section-title">Introduction & System Architecture</h2>
+                </div>
+                <p class="section-description">
+                    TruthLens AI detects clickbait, misinformation, fake claims, and emotional manipulation patterns inside YouTube videos. It scans files and transcripts, validates facts on live search engines, profiles user sentiments, and combines all details into a composite <strong>Trust Index (0% to 100%)</strong>.
+                </p>
+
+                <div class="card-grid">
+                    <div class="ui-card">
+                        <div class="card-icon-title">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg>
+                            </div>
+                            <h3 class="card-heading">1. Browser Extension</h3>
+                        </div>
+                        <p class="card-body">A visual popup panel on your browser toolbar to trigger video inspections and read analyzed summaries.</p>
+                    </div>
+
+                    <div class="ui-card">
+                        <div class="card-icon-title">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-6c0-.55-.45-1-1-1zM4 19v-4h16v4H4zm16-16H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1zM4 9V5h16v4H4z"/></svg>
+                            </div>
+                            <h3 class="card-heading">2. Python Flask Server</h3>
+                        </div>
+                        <p class="card-body">The core local orchestrator running local pipelines, managing NLP logic, querying search portals, and structuring payloads.</p>
+                    </div>
+
+                    <div class="ui-card">
+                        <div class="card-icon-title">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24"><path d="M19.36 10.04L20.5 9l-3-3-1.04 1.14 3 3zM16 11.5L9 18.5H6v-3l7-7 3 3zm-2.12-8.38c-.39-.39-1.03-.39-1.42 0L2.74 12.84c-.39.39-.39 1.03 0 1.42l8.38 8.38c.39.39 1.03.39 1.42 0l9.72-9.72c.39-.39.39-1.03 0-1.42l-8.38-8.38z"/></svg>
+                            </div>
+                            <h3 class="card-heading">3. Google Sheets DB</h3>
+                        </div>
+                        <p class="card-body">A cloud database configured as a Google Sheet where the server writes, reads, and logs the records of inspected video urls.</p>
+                    </div>
+
+                    <div class="ui-card">
+                        <div class="card-icon-title">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
+                            </div>
+                            <h3 class="card-heading">4. Autopilot Daemon</h3>
+                        </div>
+                        <p class="card-body">A background python script that polls top YouTube trending categories to index trust ratings automatically.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2 -->
+            <section id="initial-setup" class="doc-section">
+                <div class="section-header">
+                    <span class="section-number">2</span>
+                    <h2 class="section-title">Initial Setup (Python & FFmpeg)</h2>
+                </div>
+                <p class="section-description">
+                    Install Python 3.12 and FFmpeg on your machine to manage dependencies, audio encoding, video conversions, and scripts.
+                </p>
+
+                <!-- MAC INSTRUCTIONS -->
+                <div class="os-mac">
+                    <h3 class="sub-title">macOS Installation Steps</h3>
+                    <ol class="guide-list">
+                        <li class="guide-list-item">
+                            Open your Terminal window (press <kbd>Cmd</kbd> + <kbd>Space</kbd>, type <strong>Terminal</strong>, and press Enter).
+                        </li>
+                        <li class="guide-list-item">
+                            Install <strong>Homebrew</strong> (the package manager) by copying and running the command below:
+                            <div class="terminal">
+                                <div class="terminal-header">
+                                    <div class="terminal-dots">
+                                        <div class="terminal-dot dot-close"></div>
+                                        <div class="terminal-dot dot-minimize"></div>
+                                        <div class="terminal-dot dot-maximize"></div>
+                                    </div>
+                                    <span class="terminal-title">bash</span>
+                                    <div class="terminal-actions">
+                                        <button class="copy-btn" onclick="copyCode(this)">
+                                            <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                            Copy
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="terminal-body"><span class="terminal-line cmd">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</span></div>
+                            </div>
+                        </li>
+                        <li class="guide-list-item">
+                            Once Homebrew is active, install Python 3.12 and FFmpeg:
+                            <div class="terminal">
+                                <div class="terminal-header">
+                                    <div class="terminal-dots"><div class="terminal-dot dot-close"></div><div class="terminal-dot dot-minimize"></div><div class="terminal-dot dot-maximize"></div></div>
+                                    <span class="terminal-title">bash</span>
+                                    <div class="terminal-actions">
+                                        <button class="copy-btn" onclick="copyCode(this)">
+                                            <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                            Copy
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="terminal-body"><span class="terminal-line cmd">brew install python@3.12 ffmpeg</span></div>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- WINDOWS INSTRUCTIONS -->
+                <div class="os-windows">
+                    <h3 class="sub-title">Windows Installation Steps</h3>
+                    <ol class="guide-list">
+                        <li class="guide-list-item">
+                            <strong>Install Python 3.12</strong>:
+                            Go to <a href="https://www.python.org/downloads/" target="_blank" class="card-link" style="margin: 0; text-decoration: underline;">python.org/downloads/</a>. Download the installer. Run it and <strong>Make sure to check "Add Python to PATH"</strong> before installation.
+                        </li>
+                        <li class="guide-list-item">
+                            <strong>Install FFmpeg using Chocolatey</strong> (Easiest Method):
+                            Open PowerShell as Administrator (Search for "PowerShell" in Start menu, right-click, select "Run as Administrator") and run:
+                            <div class="terminal">
+                                <div class="terminal-header">
+                                    <div class="terminal-dots"><div class="terminal-dot dot-close"></div><div class="terminal-dot dot-minimize"></div><div class="terminal-dot dot-maximize"></div></div>
+                                    <span class="terminal-title">PowerShell</span>
+                                    <div class="terminal-actions">
+                                        <button class="copy-btn" onclick="copyCode(this)">
+                                            <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                            Copy
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="terminal-body"><span class="terminal-line cmd">choco install ffmpeg</span></div>
+                            </div>
+                        </li>
+                        <li class="guide-list-item">
+                            <strong>Manual FFmpeg Installation</strong> (If Chocolatey is not available):
+                            <ul style="margin: 0.5rem 0 0.5rem 1rem; list-style: circle;">
+                                <li>Download the git-essentials release build zip from <a href="https://www.gyan.dev/ffmpeg/builds/" target="_blank" style="color: var(--accent-secondary);">gyan.dev/ffmpeg/builds/</a>.</li>
+                                <li>Extract files and copy contents to a new folder: <code class="inline-code">C:\ffmpeg\</code> (Ensure <code class="inline-code">bin</code> sits directly inside <code class="inline-code">C:\ffmpeg\bin</code>).</li>
+                                <li>Open system Environment Variables, edit the <strong>Path</strong> variable under system variables, click "New", and add <code class="inline-code">C:\ffmpeg\bin</code>.</li>
+                                <li>Save settings and reload your PowerShell terminals.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h3 class="sub-title">Verify Local Installation</h3>
+                <p class="section-description">Test your Python version setup using the commands below:</p>
+                
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-dots"><div class="terminal-dot dot-close"></div><div class="terminal-dot dot-minimize"></div><div class="terminal-dot dot-maximize"></div></div>
+                        <span class="terminal-title">Terminal</span>
+                        <div class="terminal-actions">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                    <div class="terminal-body"><span class="os-mac"><span class="terminal-line cmd">python3 --version</span></span><span class="os-windows"><span class="terminal-line cmd">python --version</span></span><span class="terminal-line output">Python 3.12.x</span></div>
+                </div>
+
+                <h3 class="sub-title">Create Virtual Environment (venv)</h3>
+                <p class="section-description">Navigate to the cloned TruthLens project folder on your terminal and run the commands:</p>
+
+                <!-- MAC VENV -->
+                <div class="os-mac">
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-dots"><div class="terminal-dot dot-close"></div><div class="terminal-dot dot-minimize"></div><div class="terminal-dot dot-maximize"></div></div>
+                            <span class="terminal-title">macOS Terminal</span>
+                            <div class="terminal-actions">
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+                        <div class="terminal-body"><span class="terminal-line cmd">python3 -m venv venv</span><span class="terminal-line cmd">source venv/bin/activate</span><span class="terminal-line success">(venv) $ </span></div>
+                    </div>
+                </div>
+
+                <!-- WINDOWS VENV -->
+                <div class="os-windows">
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-dots"><div class="terminal-dot dot-close"></div><div class="terminal-dot dot-minimize"></div><div class="terminal-dot dot-maximize"></div></div>
+                            <span class="terminal-title">Windows PowerShell</span>
+                            <div class="terminal-actions">
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+                        <div class="terminal-body"><span class="terminal-line comment"># Allow script execution</span><span class="terminal-line cmd">Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process</span><span class="terminal-line cmd">python -m venv venv</span><span class="terminal-line cmd">.\venv\Scripts\Activate.ps1</span><span class="terminal-line success">(venv) PS > </span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3 -->
+            <section id="requirements" class="doc-section">
+                <div class="section-header">
+                    <span class="section-number">3</span>
+                    <h2 class="section-title">Requirements & Environment Configuration</h2>
+                </div>
+                <p class="section-description">
+                    Install pip dependencies and configure the crucial API credentials inside your <code class="inline-code">.env</code> configurations layout.
+                </p>
+
+                <h3 class="sub-title">1. Install Dependencies</h3>
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-dots"><div class="terminal-dot dot-close"></div><div class="terminal-dot dot-minimize"></div><div class="terminal-dot dot-maximize"></div></div>
+                        <span class="terminal-title">Terminal</span>
+                        <div class="terminal-actions">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                    <div class="terminal-body"><span class="os-mac"><span class="terminal-line cmd">pip3 install --upgrade pip</span><span class="terminal-line cmd">pip3 install -r requirements.txt</span></span><span class="os-windows"><span class="terminal-line cmd">pip install --upgrade pip</span><span class="terminal-line comment"># Optional: install GPU acceleration if matching NVIDIA GPU:</span><span class="terminal-line comment"># pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121</span><span class="terminal-line cmd">pip install -r requirements.txt</span></span></div>
+                </div>
+
+                <h3 class="sub-title">2. Create a .env File</h3>
+                <p class="section-description">Create a file named <code class="inline-code">.env</code> in the project root directory and copy the contents below into it:</p>
+
+                <div class="terminal env-code-container">
+                    <div class="terminal-header">
+                        <div class="terminal-dots"><div class="terminal-dot dot-close"></div><div class="terminal-dot dot-minimize"></div><div class="terminal-dot dot-maximize"></div></div>
+                        <span class="terminal-title">.env Template</span>
+                        <div class="env-copy-overlay">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                Copy Template
+                            </button>
+                        </div>
+                    </div>
+                    <div class="terminal-body" id="env-text"># Flask configuration
+FLASK_APP=Server/app.py
+FLASK_ENV=development
+FLASK_DEBUG=1
+
+# YouTube Data API Key
+YOUTUBE_API_KEY=YOUR_YOUTUBE_API_KEY_HERE
+
+# Google Sheets Database Configuration
+G_SHEET=YOUR_GOOGLE_SHEETS_URL_HERE
+GOOGLE_SERVICE_ACCOUNT_JSON='PASTE_YOUR_FULL_JSON_CONTENT_HERE_INSIDE_SINGLE_QUOTES'
+
+# LLM API Keys
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY_HERE
+GROQ_API_KEY=YOUR_GROQ_API_KEY_HERE
+
+# Fact-Checking Search APIs
+TAVILY_API_KEY=YOUR_TAVILY_API_KEY_HERE
+EXA_API_KEY=YOUR_EXA_API_KEY_HERE
+SERPER_API_KEY=YOUR_SERPER_API_KEY_HERE</div>
+                </div>
+
+                <h3 class="sub-title">3. How to Obtain Credentials</h3>
+                <div class="card-grid">
+                    <div class="ui-card">
+                        <div class="card-icon-title">
+                            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 15c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-7H9V9h6v2z"/></svg></div>
+                            <h4 class="card-heading">YouTube API Key</h4>
+                        </div>
+                        <p class="card-body">Go to GCP Cloud Console, create a project, search and enable <strong>YouTube Data API v3</strong>, and generate credentials.</p>
+                        <a href="https://console.cloud.google.com/" target="_blank" class="card-link">Console Link →</a>
+                    </div>
+                    <div class="ui-card">
+                        <div class="card-icon-title">
+                            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 3.99L19.53 19H4.47L12 5.99zM13 16h-2v2h2v-2zm0-6h-2v4h2v-4z"/></svg></div>
+                            <h4 class="card-heading">Gemini AI Studio Key</h4>
+                        </div>
+                        <p class="card-body">Access Google AI Studio, click "Get API Key", and click "Create API Key" to copy your token.</p>
+                        <a href="https://aistudio.google.com/" target="_blank" class="card-link">AI Studio Link →</a>
+                    </div>
+                    <div class="ui-card">
+                        <div class="card-icon-title">
+                            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
+                            <h4 class="card-heading">Groq Console Key</h4>
+                        </div>
+                        <p class="card-body">Login to the Groq developers dashboard and trigger a new API key in the left menu dashboard.</p>
+                        <a href="https://console.groq.com/" target="_blank" class="card-link">Groq Link →</a>
+                    </div>
+                    <div class="ui-card">
+                        <div class="card-icon-title">
+                            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
+                            <h4 class="card-heading">Tavily Search API</h4>
+                        </div>
+                        <p class="card-body">Register for Tavily search pipelines to acquire high-speed fact validation search engines.</p>
+                        <a href="https://tavily.com/" target="_blank" class="card-link">Tavily Link →</a>
+                    </div>
+                </div>
+
+                <h3 class="sub-title">4. Google Sheets Database Setup</h3>
+                <ol class="guide-list" style="margin-left: 1.25rem;">
+                    <li class="guide-list-item">Enable both <strong>Google Sheets API</strong> and <strong>Google Drive API</strong> inside Google Cloud Console.</li>
+                    <li class="guide-list-item">Create a <strong>Service Account</strong> (under IAM & Admin -> Service Accounts) and click <strong>Create Key -> JSON</strong> to download the config.</li>
+                    <li class="guide-list-item">Paste the entire JSON structure inside the `.env` variable <code class="inline-code">GOOGLE_SERVICE_ACCOUNT_JSON</code> using single quotes.</li>
+                    <li class="guide-list-item">Create a new blank sheet on your Google Drive and paste the URL in the <code class="inline-code">G_SHEET</code> field in the `.env`.</li>
+                    <li class="guide-list-item">Share the Google Sheet as an <strong>Editor</strong> with the email generated in your Service Account configuration.</li>
+                    <li class="guide-list-item">Format and initialize the worksheets by running:
+                        <div class="terminal">
+                            <div class="terminal-header">
+                                <div class="terminal-dots"><div class="terminal-dot dot-close"></div><div class="terminal-dot dot-minimize"></div><div class="terminal-dot dot-maximize"></div></div>
+                                <span class="terminal-title">Terminal</span>
+                                <div class="terminal-actions">
+                                    <button class="copy-btn" onclick="copyCode(this)">
+                                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                        Copy
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="terminal-body"><span class="os-mac"><span class="terminal-line cmd">python3 Server/init_gsheet_db.py</span></span><span class="os-windows"><span class="terminal-line cmd">python Server/init_gsheet_db.py</span></span><span class="terminal-line output">🎉 Google Sheet Database Initialization Complete!</span></div>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- SECTION 4 -->
+            <section id="verification-models" class="doc-section">
+                <div class="section-header">
+                    <span class="section-number">4</span>
+                    <h2 class="section-title">System Verification & Local Models</h2>
+                </div>
+                <p class="section-description">
+                    TruthLens AI runs models directly on your hardware. You must configure Ollama and download relevant Hugging Face NLP components.
+                </p>
+
+                <h3 class="sub-title">1. Install & Configure Ollama</h3>
+                <ol class="guide-list">
+                    <li class="guide-list-item">Download and install the system daemon from <a href="https://ollama.com/" target="_blank" style="color: var(--accent-secondary);">ollama.com</a>.</li>
+                    <li class="guide-list-item">Run Ollama locally and download the weights:
+                        <div class="terminal">
+                            <div class="terminal-header">
+                                <div class="terminal-dots"><div class="terminal-dot dot-close"></div><div class="terminal-dot dot-minimize"></div><div class="terminal-dot dot-maximize"></div></div>
+                                <span class="terminal-title">Terminal</span>
+                                <div class="terminal-actions">
+                                    <button class="copy-btn" onclick="copyCode(this)">
+                                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                        Copy
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="terminal-body"><span class="terminal-line cmd">ollama pull llama3.2-vision</span><span class="terminal-line cmd">ollama pull deepseek-r1:7b</span></div>
+                        </div>
+                    </li>
+                </ol>
+
+                <h3 class="sub-title">2. Hugging Face Models Download</h3>
+                <p class="section-description">Choose <strong>Option A (Auto)</strong> or <strong>Option B (Manual)</strong> to seed the required Hugging Face resources:</p>
+
+                <div class="info-alert">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <div>
+                        <strong>Required Models List:</strong>
+                        <ul style="margin-top: 0.25rem; padding-left: 1rem; font-size: 0.85rem;">
+                            <li><code class="inline-code">all-MiniLM-L6-v2</code> - Vector Embeddings</li>
+                            <li><code class="inline-code">google/flan-t5-small</code> - Claim Structuring</li>
+                            <li><code class="inline-code">MoritzLaurer/mDeBERTa-v3-base-mnli-xnli</code> - Zero-Shot Manipulation</li>
+                            <li><code class="inline-code">SamLowe/roberta-base-go_emotions</code> - Emotions Classifier</li>
+                            <li>Whisper <code class="inline-code">base</code> - Speech Audio Transcriptions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p style="margin-top: 1rem; font-weight: 600;">Option A: Run Automation Helper</p>
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-dots"><div class="terminal-dot dot-close"></div><div class="terminal-dot dot-minimize"></div><div class="terminal-dot dot-maximize"></div></div>
+                        <span class="terminal-title">Terminal</span>
+                        <div class="terminal-actions">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                    <div class="terminal-body"><span class="os-mac"><span class="terminal-line cmd">python3 modules/Helpers/download_models.py</span></span><span class="os-windows"><span class="terminal-line cmd">python modules/Helpers/download_models.py</span></span></div>
+                </div>
+
+                <p style="margin-top: 1rem; font-weight: 600;">Option B: Force Download manually</p>
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-dots"><div class="terminal-dot dot-close"></div><div class="terminal-dot dot-minimize"></div><div class="terminal-dot dot-maximize"></div></div>
+                        <span class="terminal-title">Terminal</span>
+                        <div class="terminal-actions">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                    <div class="terminal-body"><span class="os-mac"><span class="terminal-line cmd">python3 -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"</span><span class="terminal-line cmd">python3 -c "from transformers import pipeline; pipeline('text2text-generation', model='google/flan-t5-small')"</span><span class="terminal-line cmd">python3 -c "from transformers import pipeline; pipeline('zero-shot-classification', model='MoritzLaurer/mDeBERTa-v3-base-mnli-xnli')"</span><span class="terminal-line cmd">python3 -c "from transformers import pipeline; pipeline('text-classification', model='SamLowe/roberta-base-go_emotions')"</span><span class="terminal-line cmd">python3 -c "from faster_whisper import WhisperModel; WhisperModel('base', device='cpu', compute_type='float32')"</span></span><span class="os-windows"><span class="terminal-line cmd">python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"</span><span class="terminal-line cmd">python -c "from transformers import pipeline; pipeline('text2text-generation', model='google/flan-t5-small')"</span><span class="terminal-line cmd">python -c "from transformers import pipeline; pipeline('zero-shot-classification', model='MoritzLaurer/mDeBERTa-v3-base-mnli-xnli')"</span><span class="terminal-line cmd">python -c "from transformers import pipeline; pipeline('text-classification', model='SamLowe/roberta-base-go_emotions')"</span><span class="terminal-line cmd">python -c "from faster_whisper import WhisperModel; WhisperModel('base', device='cpu', compute_type='float32')"</span></span></div>
+                </div>
+            </section>
+
+            <!-- SECTION 5 -->
+            <section id="code-structure" class="doc-section">
+                <div class="section-header">
+                    <span class="section-number">5</span>
+                    <h2 class="section-title">Directory Layout & Core Modules</h2>
+                </div>
+                <p class="section-description">
+                    Verify file layout allocations and matching components mapping in the project tree below. Hover on folders to identify functional roles:
+                </p>
+
+                <div class="folder-explorer">
+                    <!-- extension/ -->
+                    <div class="folder-item">
+                        <div class="folder-row">
+                            <span class="folder-icon">📁</span>
+                            <span class="folder-name">extension/</span>
+                            <span class="folder-description">Chrome / Brave Extension Interface files</span>
+                        </div>
+                        <div class="folder-row">
+                            <span class="folder-indent"></span>
+                            <span class="file-icon">📄</span>
+                            <span class="file-name">popup.html</span>
+                            <span class="folder-description">Visual Extension Popup layout</span>
+                        </div>
+                        <div class="folder-row">
+                            <span class="folder-indent"></span>
+                            <span class="file-icon">📄</span>
+                            <span class="file-name">popup.js</span>
+                            <span class="folder-description">API Client logic connecting to local Flask</span>
+                        </div>
+                    </div>
+                    <!-- Server/ -->
+                    <div class="folder-item">
+                        <div class="folder-row">
+                            <span class="folder-icon">📁</span>
+                            <span class="folder-name">Server/</span>
+                            <span class="folder-description">Orchestration server and initialization</span>
+                        </div>
+                        <div class="folder-row">
+                            <span class="folder-indent"></span>
+                            <span class="file-icon">📄</span>
+                            <span class="file-name">app.py</span>
+                            <span class="folder-description">Flask Web server routing entrypoint</span>
+                        </div>
+                        <div class="folder-row">
+                            <span class="folder-indent"></span>
+                            <span class="file-icon">📄</span>
+                            <span class="file-name">init_gsheet_db.py</span>
+                            <span class="folder-description">DB table creator helper</span>
+                        </div>
+                    </div>
+                    <!-- modules/ -->
+                    <div class="folder-item">
+                        <div class="folder-row">
+                            <span class="folder-icon">📁</span>
+                            <span class="folder-name">modules/</span>
+                            <span class="folder-description">Multi-phase forensic computation blocks</span>
+                        </div>
+                        <div class="folder-row">
+                            <span class="folder-indent"></span>
+                            <span class="folder-icon">📁</span>
+                            <span class="folder-name">phase1_transcription/</span>
+                            <span class="folder-description">Speech-to-text audio and subtitle processing</span>
+                        </div>
+                        <div class="folder-row">
+                            <span class="folder-indent"></span>
+                            <span class="folder-icon">📁</span>
+                            <span class="folder-name">phase3_nlp/</span>
+                            <span class="folder-description">Manipulation rates and emotion classification</span>
+                        </div>
+                        <div class="folder-row">
+                            <span class="folder-indent"></span>
+                            <span class="folder-icon">📁</span>
+                            <span class="folder-name">phase4_evidence/</span>
+                            <span class="folder-description">Tavily fact-checking internet scrapers</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-alert info-success">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    <div>
+                        <strong>Third-Party Notice (video-analyzer-main):</strong>
+                        This setup relies on frame extraction pipelines derived from user <strong>byjlw</strong> licensed under the Apache License 2.0. Used for frame inspections when standard subtitles are absent.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6 -->
+            <section id="extension-setup" class="doc-section">
+                <div class="section-header">
+                    <span class="section-number">6</span>
+                    <h2 class="section-title">Chrome / Brave Extension Setup</h2>
+                </div>
+                <p class="section-description">
+                    Load the custom user extension inside your browser using developer configurations:
+                </p>
+
+                <ol class="guide-list">
+                    <li class="guide-list-item">Open your Chrome or Brave browser.</li>
+                    <li class="guide-list-item">In the address bar, type: <code class="inline-code">chrome://extensions/</code> and press Enter.</li>
+                    <li class="guide-list-item">In the top right corner, toggle on <strong>Developer mode</strong>.</li>
+                    <li class="guide-list-item">Click <strong>Load unpacked</strong> in the top left corner of the extension menu.</li>
+                    <li class="guide-list-item">Choose the <code class="inline-code">extension/</code> folder located in the TruthLens root path.</li>
+                    <li class="guide-list-item">Pin the extension in your browser bar for quick visual analysis triggers!</li>
+                </ol>
+            </section>
+
+            <!-- SECTION 7 -->
+            <section id="final-checks" class="doc-section">
+                <div class="section-header">
+                    <span class="section-number">7</span>
+                    <h2 class="section-title">Verification Checklist</h2>
+                </div>
+                <p class="section-description">
+                    Complete this system checklist to make sure your workspace is ready before running the executable servers. Checked state is saved locally.
+                </p>
+
+                <div class="checklist-container">
+                    <div class="checklist-header">
+                        <div class="checklist-header-title">
+                            <svg class="icon-svg" style="fill: var(--accent-secondary);" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            Verification Checklist
+                        </div>
+                        <div class="checklist-counter" id="check-counter">0 / 5 Done</div>
+                    </div>
+                    <div class="checklist-items">
+                        <label class="check-item">
+                            <input type="checkbox" class="check-checkbox" id="check-1" onchange="updateChecklist()">
+                            <span class="check-custom"></span>
+                            <span class="check-label">Created a valid `.env` file in the root directory.</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" class="check-checkbox" id="check-2" onchange="updateChecklist()">
+                            <span class="check-custom"></span>
+                            <span class="check-label">Shared Google Sheet with Service Account Client Email.</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" class="check-checkbox" id="check-3" onchange="updateChecklist()">
+                            <span class="check-custom"></span>
+                            <span class="check-label">Initialized GSheet worksheets database using command in Step 3.</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" class="check-checkbox" id="check-4" onchange="updateChecklist()">
+                            <span class="check-custom"></span>
+                            <span class="check-label">Verified port 5001 is free (no conflicts on localhost).</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" class="check-checkbox" id="check-5" onchange="updateChecklist()">
+                            <span class="check-custom"></span>
+                            <span class="check-label">Completed downloading local models (Ollama, Hugging Face, Whisper).</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 8 -->
+            <section id="run-backend" class="doc-section">
+                <div class="section-header">
+                    <span class="section-number">8</span>
+                    <h2 class="section-title">Start backend server API</h2>
+                </div>
+                <p class="section-description">
+                    Start the Flask orchestration web backend server on your machine:
+                </p>
+
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-dots"><div class="terminal-dot dot-close"></div><div class="terminal-dot dot-minimize"></div><div class="terminal-dot dot-maximize"></div></div>
+                        <span class="terminal-title">Terminal</span>
+                        <div class="terminal-actions">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                    <div class="terminal-body"><span class="os-mac"><span class="terminal-line comment"># macOS Server Launch</span><span class="terminal-line cmd">source venv/bin/activate</span><span class="terminal-line cmd">python3 Server/app.py</span></span><span class="os-windows"><span class="terminal-line comment"># Windows PowerShell Launch</span><span class="terminal-line cmd">.\venv\Scripts\Activate.ps1</span><span class="terminal-line cmd">python Server/app.py</span></span><span class="terminal-line output"> * Running on http://127.0.0.1:5001</span><span class="terminal-line success"> ✅ GSheetDB Connected. YouTube Headers: 15</span></div>
+                </div>
+                
+                <div class="info-alert">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <div>Keep this terminal window running to process extension requests. Do not terminate the task process.</div>
+                </div>
+            </section>
+
+            <!-- SECTION 9 -->
+            <section id="run-autopilot" class="doc-section">
+                <div class="section-header">
+                    <span class="section-number">9</span>
+                    <h2 class="section-title">Start Autopilot Daemon</h2>
+                </div>
+                <p class="section-description">
+                    Optionally, start the automatic scraping daemon in a <strong>NEW terminal tab/window</strong> to inspect trending categories:
+                </p>
+
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-dots"><div class="terminal-dot dot-close"></div><div class="terminal-dot dot-minimize"></div><div class="terminal-dot dot-maximize"></div></div>
+                        <span class="terminal-title">Terminal</span>
+                        <div class="terminal-actions">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                    <div class="terminal-body"><span class="os-mac"><span class="terminal-line comment"># Open new window, run autopilot</span><span class="terminal-line cmd">source venv/bin/activate</span><span class="terminal-line cmd">python3 "Autopilot mode/auto.py"</span></span><span class="os-windows"><span class="terminal-line comment"># Open new PowerShell, run autopilot</span><span class="terminal-line cmd">.\venv\Scripts\Activate.ps1</span><span class="terminal-line cmd">python "Autopilot mode/auto.py"</span></span><span class="terminal-line output">=======================================
+   TRUTHLENS AUTOPILOT DAEMON ACTIVATED  
+=======================================
+[*] Starting new Autopilot sequence...</span></div>
+                </div>
+
+                <div class="info-alert info-success" style="margin-top: 2rem;">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    <div>
+                        <strong>Installation Complete!</strong>
+                        TruthLens AI is fully operational. Open any YouTube video page, hit your pinned extension button, and verify claims.
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="copy-toast">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        <span>Copied command to clipboard!</span>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        // OS Selector Setting
+        function setOS(os) {
+            document.body.setAttribute('data-os', os);
+            
+            // Toggle active tabs class
+            document.querySelectorAll('.os-tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('tab-' + os).classList.add('active');
+            
+            // Store OS configuration
+            localStorage.setItem('truthlens_os', os);
+        }
+
+        // Initialize OS from Local Storage or User Agent
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedOS = localStorage.getItem('truthlens_os');
+            if (savedOS && (savedOS === 'mac' || savedOS === 'windows')) {
+                setOS(savedOS);
+            } else {
+                // Autodetect
+                const platform = navigator.platform.toLowerCase();
+                if (platform.includes('win')) {
+                    setOS('windows');
+                } else {
+                    setOS('mac'); // Default to mac
+                }
+            }
+
+            // Load Checklist State
+            loadChecklist();
+
+            // Scroll Spy logic for sidebar
+            const sections = document.querySelectorAll('.doc-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    // Detect current section on screen
+                    if (pageYOffset >= (sectionTop - 250)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-sec') === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Copy Code Snippets
+        function copyCode(button) {
+            // Find parent terminal or container
+            const container = button.closest('.terminal');
+            if (!container) return;
+
+            // Get target text
+            // Determine active commands based on OS if children are OS-conditioned
+            let bodyNode = container.querySelector('.terminal-body');
+            let textToCopy = '';
+
+            // If we have OS elements, copy the appropriate one
+            const currentOS = document.body.getAttribute('data-os');
+            const macSpan = bodyNode.querySelector('.os-mac');
+            const winSpan = bodyNode.querySelector('.os-windows');
+
+            if (macSpan && winSpan) {
+                textToCopy = (currentOS === 'mac') ? macSpan.innerText : winSpan.innerText;
+            } else if (bodyNode.id === 'env-text') {
+                textToCopy = bodyNode.innerText;
+            } else {
+                textToCopy = bodyNode.innerText;
+            }
+
+            // Strip the command prompts ($ and PS >) if user wants pure commands
+            // Split into lines, strip prefix, join back
+            const cleanedLines = textToCopy.split('\n').map(line => {
+                let clean = line.trim();
+                if (clean.startsWith('$ ')) {
+                    return clean.substring(2);
+                }
+                if (clean.startsWith('PS > ')) {
+                    return clean.substring(5);
+                }
+                // Don't copy outputs or comment lines from commands
+                if (clean.startsWith('#') || container.querySelector('.terminal-line.output') || container.querySelector('.terminal-line.success')) {
+                    // Let's filter comments and outputs if it is not the .env template
+                    if (bodyNode.id !== 'env-text') {
+                        return '';
+                    }
+                }
+                return line;
+            }).filter(line => line.trim().length > 0);
+
+            let finalCopyText = cleanedLines.join('\n');
+            if (!finalCopyText) {
+                // Fallback to exact text if filtering cleared everything (like just output rows)
+                finalCopyText = textToCopy;
+            }
+
+            // Copy to clipboard
+            navigator.clipboard.writeText(finalCopyText).then(() => {
+                // Show Success toast
+                showToast();
+                
+                // Temporary button feedback
+                const origHTML = button.innerHTML;
+                button.innerHTML = `
+                    <svg viewBox="0 0 24 24" style="fill: var(--accent-success); width: 0.85rem; height: 0.85rem;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    Copied!
+                `;
+                button.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+                
+                setTimeout(() => {
+                    button.innerHTML = origHTML;
+                    button.style.borderColor = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy to clipboard: ', err);
+            });
+        }
+
+        // Toast Handler
+        function showToast() {
+            const toast = document.getElementById('copy-toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // Checklist State Persistence
+        function updateChecklist() {
+            const checklistCount = 5;
+            let checkedCount = 0;
+            const checkedStates = {};
+
+            for (let i = 1; i <= checklistCount; i++) {
+                const cb = document.getElementById('check-' + i);
+                checkedStates['check-' + i] = cb.checked;
+                if (cb.checked) checkedCount++;
+            }
+
+            // Update UI count
+            document.getElementById('check-counter').innerText = `${checkedCount} / ${checklistCount} Done`;
+            
+            // Save state
+            localStorage.setItem('truthlens_checklist', JSON.stringify(checkedStates));
+        }
+
+        function loadChecklist() {
+            const savedStatesStr = localStorage.getItem('truthlens_checklist');
+            if (savedStatesStr) {
+                try {
+                    const states = JSON.parse(savedStatesStr);
+                    let checkedCount = 0;
+                    for (const key in states) {
+                        const cb = document.getElementById(key);
+                        if (cb) {
+                            cb.checked = states[key];
+                            if (cb.checked) checkedCount++;
+                        }
+                    }
+                    document.getElementById('check-counter').innerText = `${checkedCount} / 5 Done`;
+                } catch(e) {
+                    console.error('Failed to parse checklist states', e);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
